@@ -1,7 +1,8 @@
 * Parasitic metrics — charge injection and clock feedthrough (ngspice .control).
 *
-* Macromodel equations match ``switch_model.parasitics``; values are rendered as
-* numeric literals so the engine only runs ngspice and parses ``parasitics.raw``.
+* Evaluates the Zhou et al. NEWCAS 2021 Fig. 1 capacitive charge-injection and
+* clock-feedthrough equations natively inside ngspice from physical circuit
+* parameters (Cgs, Cgd, Cp1, Cp2, dummy caps, C_load, clock swing, mismatch).
 *
 * Run via: python scripts/run_parasitics.py --simulator ngspice
 
@@ -11,11 +12,35 @@ Rdummy 1 0 1
 .op
 .control
 run
-let q_inj = PLACEHOLDER_Q_INJ_C
-let v_inj = PLACEHOLDER_V_INJ_V
-let v_cf = PLACEHOLDER_V_CF_V
-let atten_db = PLACEHOLDER_ATTEN_DB
-let dummy_reduction_pct = PLACEHOLDER_DUMMY_REDUCTION_PCT
+let cgs = PLACEHOLDER_CGS_F
+let cgd = PLACEHOLDER_CGD_F
+let cp1 = PLACEHOLDER_CP1_F
+let cp2 = PLACEHOLDER_CP2_F
+let cgs_d = PLACEHOLDER_CGS_DUMMY_F
+let cgd_d = PLACEHOLDER_CGD_DUMMY_F
+let cp1_d = PLACEHOLDER_CP1_DUMMY_F
+let cp2_d = PLACEHOLDER_CP2_DUMMY_F
+let c_load = PLACEHOLDER_C_LOAD_F
+let dv_clk = PLACEHOLDER_DV_CLK_V
+let split = PLACEHOLDER_DUMMY_CHARGE_SPLIT
+let is_dummy = PLACEHOLDER_IS_DUMMY
+let is_cmos = PLACEHOLDER_IS_CMOS
+let mismatch = PLACEHOLDER_CLOCK_MISMATCH_RATIO
+
+let q_no_dummy = (cgs + cgd) * dv_clk
+let q_inj = q_no_dummy * (1 - is_dummy * split)
+let dummy_reduction_pct = is_dummy * 100 * split
+let c_equiv = cgs + cgd + c_load
+let v_inj = q_inj / c_equiv
+
+let scale = 1 + is_cmos * mismatch
+let cgd_eff = (cgd + is_dummy * cgd_d) * scale
+let cp1_eff = (cp1 + is_dummy * cp1_d) * scale
+let cp2_eff = (cp2 + is_dummy * cp2_d) * scale
+let c_load_eff = c_load + cp1_eff + cp2_eff
+let v_cf = cgd_eff * dv_clk / (cgd_eff + c_load_eff)
+let atten_db = 20 * log10(cgd_eff / (cgd_eff + c_load_eff))
+
 wrdata parasitics.raw q_inj v_inj v_cf atten_db dummy_reduction_pct
 .endc
 

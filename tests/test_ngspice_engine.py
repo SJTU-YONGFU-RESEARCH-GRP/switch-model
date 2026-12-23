@@ -66,8 +66,6 @@ def test_simulate_ron_ngspice_pmos_matches_python(tmp_path: Path) -> None:
     except NgspiceNotFoundError:
         pytest.skip("ngspice not available")
 
-    import numpy as np
-
     from switch_model.model import simulate_ron_sweep
 
     cfg = SwitchConfig(switch_type=SwitchType.PMOS)
@@ -76,6 +74,10 @@ def test_simulate_ron_ngspice_pmos_matches_python(tmp_path: Path) -> None:
     mask = py["ron_ohm"] < cfg.roff_ohm * 0.5
     rel = abs(py["ron_ohm"][mask] - ng["ron_ohm"][mask]) / py["ron_ohm"][mask]
     assert float(rel.max()) < 0.001
-    assert abs(py["metrics"].ron_max_ohm - ng["metrics"].ron_max_ohm) / py["metrics"].ron_max_ohm < 0.001
+    ron_max_rel = (
+        abs(py["metrics"].ron_max_ohm - ng["metrics"].ron_max_ohm)
+        / py["metrics"].ron_max_ohm
+    )
+    assert ron_max_rel < 0.001
     assert float(ng["vin_v"][-1]) == pytest.approx(float(py["vin_v"][-1]), abs=1.0e-9)
     assert float(ng["ron_ohm"][-1]) == pytest.approx(float(py["ron_ohm"][-1]), rel=0.01)

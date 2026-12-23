@@ -1,0 +1,4 @@
+variant,nmos_ron_vcm_ohm,pmos_ron_vcm_ohm,cmos_ron_vcm_ohm,bs_ron_vcm_ohm,cmos_lin_err_pct,nmos_en_1hz_nv_rthz,nmos_fc_hz,cmos_fc_hz,bs_fc_hz,nmos_v_inj_mv,nmos_dummy_v_inj_mv,nmos_v_cf_mv,max_rel_err_pct
+python,9645.67,13841.81,5684.45,200.00,1543.0901,51.6302,15.0895,26.4067,754.4761,85.7143,42.8571,41.8605,0.00000
+ngspice,9645.67,13841.81,5684.45,200.00,1543.0901,51.6302,15.0895,26.4067,754.4761,85.7143,42.8571,41.8605,0.00002
+spectre,9645.67,13841.81,5684.45,200.00,1543.0901,51.6302,15.0895,26.4066,754.4761,85.7143,42.8571,41.8605,0.00118

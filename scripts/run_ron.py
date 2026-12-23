@@ -19,12 +19,17 @@ from switch_model.metrics import build_switch_metrics, write_metrics_json
 from switch_model.model import simulate_ron_sweep
 from switch_model.ngspice_engine import (
     NgspiceNotFoundError,
+    NgspiceRunError,
     archive_veriloga_copy,
     simulate_ron_ngspice,
 )
 from switch_model.plotting import plot_ron_sweep
 from switch_model.report import refresh_reports_after_bench, write_ron_report
-from switch_model.spectre_engine import SpectreNotFoundError, simulate_ron_spectre
+from switch_model.spectre_engine import (
+    SpectreNotFoundError,
+    SpectreRunError,
+    simulate_ron_spectre,
+)
 
 
 def main() -> None:
@@ -50,7 +55,7 @@ def main() -> None:
             result = simulate_ron_spectre(cfg, out_dir)
         else:
             raise ValueError(f"Unknown simulator: {args.simulator}")
-    except (NgspiceNotFoundError, SpectreNotFoundError) as exc:
+    except (NgspiceNotFoundError, NgspiceRunError, SpectreNotFoundError, SpectreRunError) as exc:
         raise SystemExit(str(exc)) from exc
 
     engine = resolve_engine_label(args.simulator)

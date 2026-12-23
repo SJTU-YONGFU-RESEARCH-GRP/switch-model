@@ -67,7 +67,7 @@ run_engine() {
     fi
 
     echo "=== Engine: ${engine} ==="
-    for stype in nmos pmos cmos nmos_dummy bs bs_dummy; do
+    for stype in nmos pmos cmos nmos_dummy pmos_dummy cmos_dummy bs bs_dummy; do
         sub="${out}/${stype}"
         if ! "${PYTHON}" scripts/run_ron.py --simulator "${engine}" --switch-type "${stype}" --output-dir "${sub}"; then
             if [[ "${SKIP_MISSING}" -eq 1 ]]; then

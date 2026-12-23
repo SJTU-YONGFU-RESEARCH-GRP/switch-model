@@ -1,9 +1,15 @@
 // Ron DC sweep — Spectre + Verilog-A configurable_switch
 // Reference: Zhou et al., NEWCAS 2021
+//
+// Applies a 1 mV differential test bias (Vtest) across (in, out) while sweeping
+// Vin from vin_start_v to vin_stop_v so Ron(Vin) = 1 mV / |I(Vtest:p)| is
+// directly measured at every point including Vin = 0 V.
 
 simulator lang=spectre
 
 ahdl_include "../../veriloga/configurable_switch.va"
+
+opts options gmin=1e-15
 
 parameters switch_kind=0
 parameters vth_n_v=0.4
@@ -30,12 +36,14 @@ parameters en_flicker_ef=1.0
 parameters kf=1e-24
 parameters af=1.0
 parameters enable_noise=0
+parameters vtest_v=1e-3
 
 V0 (vdd 0) vsource dc=vdd_v
 V1 (vss 0) vsource dc=0
 Vclk (clk 0) vsource dc=vclk_v type=dc
 Vclkb (clkbar 0) vsource dc=vclk_bar_v type=dc
 Vin (in 0) vsource type=dc
+Vtest (out in) vsource dc=-vtest_v type=dc
 
 N1 (in out clk clkbar vdd vss) configurable_switch \
     SWITCH_KIND=switch_kind VTH_N_V=vth_n_v VTH_P_V=vth_p_v \
@@ -45,8 +53,6 @@ N1 (in out clk clkbar vdd vss) configurable_switch \
     EN_FLICKER_1HZ_V_PER_SQRT_HZ=en_flicker_1hz_v_per_sqrt_hz \
     EN_FLICKER_EF=en_flicker_ef KF=kf AF=af ENABLE_NOISE=enable_noise
 
-Rload (out 0) resistor r=1e-6
-
-save in out Vin:p
+save in out Vtest:p
 
 dc dc dev=Vin param=dc start=vin_start_v stop=vin_stop_v step=vin_step_v

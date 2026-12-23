@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
-import json
-
-from switch_model.compare import TOLERANCE, active_engines, compare_engines, spectre_in_fallback_mode
+from switch_model.compare import (
+    TOLERANCE,
+    active_engines,
+    compare_engines,
+    spectre_in_fallback_mode,
+)
 
 
 def test_spectre_fallback_detection(tmp_path: Path) -> None:

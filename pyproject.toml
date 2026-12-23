@@ -1,6 +1,6 @@
 [project]
 name = "switch-model"
-version = "0.1.0"
+version = "0.2.0"
 description = "Configurable MOS switch behavioral models (NMOS, PMOS, CMOS, dummy, bootstrapped) with Python and Verilog-A"
 requires-python = ">=3.10"
 dependencies = [

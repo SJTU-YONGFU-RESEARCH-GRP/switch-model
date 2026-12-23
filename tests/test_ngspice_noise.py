@@ -47,5 +47,6 @@ def test_ngspice_noise_matches_python(tmp_path: Path) -> None:
     assert (tmp_path / "logs" / "ngspice_engine_status.json").is_file()
     assert not (tmp_path / "logs" / "ngspice_noise_fallback.log").is_file()
     ng_interp = np.interp(py["frequency_hz"], ng["frequency_hz"], ng["noise_v_per_sqrt_hz"])
-    rel = np.abs(py["noise_v_per_sqrt_hz"] - ng_interp) / np.maximum(py["noise_v_per_sqrt_hz"], 1.0e-30)
+    denom = np.maximum(py["noise_v_per_sqrt_hz"], 1.0e-30)
+    rel = np.abs(py["noise_v_per_sqrt_hz"] - ng_interp) / denom
     assert float(rel.max()) < 0.05

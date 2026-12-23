@@ -4,6 +4,7 @@
 * Run via: python scripts/run_noise.py --simulator ngspice
 
 .title switch_model_ngspice_noise_sweep
+.temp PLACEHOLDER_TEMP_C
 
 .param vclk_v=PLACEHOLDER_VCLK_V
 .param vclk_bar_v=PLACEHOLDER_VCLK_BAR_V

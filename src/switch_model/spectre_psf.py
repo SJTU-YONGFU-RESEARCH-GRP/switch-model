@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 
 from switch_model.config import SwitchConfig
-from switch_model.noise import thermal_noise_floor
 from switch_model.model import RonSimulationResult
+from switch_model.noise import thermal_noise_floor
 from switch_model.ron import extract_ron_metrics, ron_vs_vin
 
 

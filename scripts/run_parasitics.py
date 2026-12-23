@@ -16,10 +16,18 @@ from switch_model.cli_helpers import (
 )
 from switch_model.metrics import build_switch_metrics, write_metrics_json
 from switch_model.model import simulate_parasitics
-from switch_model.ngspice_engine import NgspiceNotFoundError, simulate_parasitics_ngspice
-from switch_model.spectre_engine import SpectreNotFoundError, simulate_parasitics_spectre
+from switch_model.ngspice_engine import (
+    NgspiceNotFoundError,
+    NgspiceRunError,
+    simulate_parasitics_ngspice,
+)
 from switch_model.plotting import plot_parasitics_summary
 from switch_model.report import refresh_reports_after_bench, write_parasitics_report
+from switch_model.spectre_engine import (
+    SpectreNotFoundError,
+    SpectreRunError,
+    simulate_parasitics_spectre,
+)
 
 
 def main() -> None:
@@ -42,19 +50,13 @@ def main() -> None:
             parasitics_source = "python"
         elif args.simulator == "ngspice":
             result = simulate_parasitics_ngspice(cfg, out_dir)
-            if (out_dir / "logs" / "ngspice_parasitics_fallback.log").is_file():
-                parasitics_source = "python_fallback"
-            else:
-                parasitics_source = "ngspice_behavioral"
+            parasitics_source = "ngspice_behavioral"
         elif args.simulator == "spectre":
             result = simulate_parasitics_spectre(cfg, out_dir)
-            if (out_dir / "logs" / "spectre_parasitics_fallback.log").is_file():
-                parasitics_source = "python_fallback"
-            else:
-                parasitics_source = "spectre_behavioral"
+            parasitics_source = "spectre_behavioral"
         else:
             raise ValueError(f"Unknown simulator: {args.simulator}")
-    except (NgspiceNotFoundError, SpectreNotFoundError) as exc:
+    except (NgspiceNotFoundError, NgspiceRunError, SpectreNotFoundError, SpectreRunError) as exc:
         raise SystemExit(str(exc)) from exc
 
     engine = resolve_engine_label(args.simulator)

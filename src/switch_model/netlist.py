@@ -29,6 +29,23 @@ def drive_voltages(cfg: SwitchConfig) -> tuple[float, float]:
     return cfg.vclk_high_v, cfg.vclk_low_v
 
 
+def _nmos_conductance_expr(
+    clk: str,
+    inp: str,
+    *,
+    kn: float,
+    ratio: float,
+    vth_n: float,
+    roff: float,
+) -> str:
+    """NMOS channel conductance matching ``nmos_ron()`` / Verilog-A (no ``max`` floor)."""
+    vgs_eff = f"({clk}-{inp}-{vth_n})"
+    on = f"({clk}>{vth_n})*({vgs_eff}>1e-6)"
+    g_on = f"{kn}*{ratio}*{vgs_eff}"
+    g_off = f"{1.0 / roff}"
+    return f"({on})*({g_on}) + (1-({on}))*({g_off})"
+
+
 def _pmos_conductance_expr(
     clk: str,
     inp: str,
@@ -49,7 +66,6 @@ def _pmos_conductance_expr(
 
 def ngspice_ron_probe_expr(cfg: SwitchConfig) -> str:
     """Return ngspice B-source voltage expression for Ron (ohm) vs Vin."""
-    vclk, vclk_bar = drive_voltages(cfg)
     roff = cfg.roff_ohm
     kn = cfg.k_n
     kp = cfg.k_p
@@ -58,9 +74,8 @@ def ngspice_ron_probe_expr(cfg: SwitchConfig) -> str:
     vth_p = cfg.vth_p_v
     ron_bs = cfg.ron_bs_ohm
 
-    nmos_g = (
-        f"(V(clk)>{vth_n})*({kn}*{ratio}*max(V(clk)-V(in)-{vth_n},1e-9))"
-        f" + (V(clk)<={vth_n})*{1.0 / roff}"
+    nmos_g = _nmos_conductance_expr(
+        "V(clk)", "V(in)", kn=kn, ratio=ratio, vth_n=vth_n, roff=roff
     )
     pmos_g = _pmos_conductance_expr(
         "V(clk)", "V(in)", kp=kp, ratio=ratio, vth_p=vth_p, roff=roff

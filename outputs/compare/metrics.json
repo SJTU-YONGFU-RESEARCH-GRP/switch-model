@@ -1,0 +1,1017 @@
+{
+  "config": {
+    "switch_type": "nmos",
+    "vth_n_v": 0.4,
+    "vth_p_v": -0.4,
+    "k_n": 2e-05,
+    "k_p": 1.5e-05,
+    "ratio": 10.0,
+    "ron_bs_ohm": 200.0,
+    "roff_ohm": 1000000000000.0,
+    "vdd_v": 1.8,
+    "vss_v": 0.0,
+    "vclk_high_v": 1.8,
+    "vclk_low_v": 0.0,
+    "fch_hz": 2000.0,
+    "cgs_f": 2.5e-14,
+    "cgd_f": 2.5e-14,
+    "cp1_f": 2.5e-14,
+    "cp2_f": 2.5e-14,
+    "cgs_dummy_f": 2.5e-14,
+    "cgd_dummy_f": 2.5e-14,
+    "cp1_dummy_f": 2.5e-14,
+    "cp2_dummy_f": 2.5e-14,
+    "dummy_charge_split": 0.5,
+    "clock_mismatch_ratio": 0.0,
+    "clock_edge_skew_s": 0.0,
+    "c_load_f": 1e-12,
+    "noise": {
+      "en_white_v_per_sqrt_hz": 0.0,
+      "en_flicker_1hz_v_per_sqrt_hz": 5e-08,
+      "en_flicker_ef": 1.0,
+      "kf": 1e-24,
+      "af": 1.0,
+      "temperature_k": 300.0,
+      "enable_noise": true
+    },
+    "sweep": {
+      "f_start_hz": 1.0,
+      "f_stop_hz": 1000000.0,
+      "points_per_decade": 10,
+      "vin_start_v": 0.0,
+      "vin_stop_v": 1.8,
+      "vin_points": 50
+    }
+  },
+  "topologies": [
+    "nmos",
+    "pmos",
+    "cmos",
+    "nmos_dummy",
+    "pmos_dummy",
+    "cmos_dummy",
+    "bs",
+    "bs_dummy"
+  ],
+  "summary": {
+    "python": {
+      "variant": "python",
+      "nmos_ron_vcm_ohm": 9645.669291338585,
+      "pmos_ron_vcm_ohm": 13841.807909604515,
+      "cmos_ron_vcm_ohm": 5684.454756380511,
+      "bs_ron_vcm_ohm": 200.0,
+      "cmos_lin_err_pct": 1543.0900621118008,
+      "nmos_en_1hz_nv_rthz": 51.63020317604803,
+      "nmos_fc_hz": 15.089521908416499,
+      "cmos_fc_hz": 26.40666333972888,
+      "bs_fc_hz": 754.4760954208248,
+      "nmos_v_inj_mv": 85.71428571428572,
+      "nmos_dummy_v_inj_mv": 42.85714285714286,
+      "nmos_v_cf_mv": 41.86046511627907,
+      "max_rel_err_pct": 0.0
+    },
+    "ngspice": {
+      "variant": "ngspice",
+      "nmos_ron_vcm_ohm": 9645.66929,
+      "pmos_ron_vcm_ohm": 13841.8079,
+      "cmos_ron_vcm_ohm": 5684.45476,
+      "bs_ron_vcm_ohm": 200.0,
+      "cmos_lin_err_pct": 1543.0900699999997,
+      "nmos_en_1hz_nv_rthz": 51.630202600000004,
+      "nmos_fc_hz": 15.089521549388772,
+      "cmos_fc_hz": 26.40666296371857,
+      "bs_fc_hz": 754.4760953119162,
+      "nmos_v_inj_mv": 85.7142857,
+      "nmos_dummy_v_inj_mv": 42.8571429,
+      "nmos_v_cf_mv": 41.8604651,
+      "max_rel_err_pct": 1.833651640237651e-05
+    },
+    "spectre": {
+      "variant": "spectre",
+      "nmos_ron_vcm_ohm": 9645.669291360457,
+      "pmos_ron_vcm_ohm": 13841.807909570736,
+      "cmos_ron_vcm_ohm": 5684.454756382409,
+      "bs_ron_vcm_ohm": 200.0,
+      "cmos_lin_err_pct": 1543.0900684914147,
+      "nmos_en_1hz_nv_rthz": 51.63017199606502,
+      "nmos_fc_hz": 15.089502475184121,
+      "cmos_fc_hz": 26.406643910782055,
+      "bs_fc_hz": 754.476075997391,
+      "nmos_v_inj_mv": 85.71428571428571,
+      "nmos_dummy_v_inj_mv": 42.8571428571429,
+      "nmos_v_cf_mv": 41.860465116279094,
+      "max_rel_err_pct": 0.0011760542428015189
+    }
+  },
+  "max_relative_error_vs_python_pct": {
+    "python": 0.0,
+    "ngspice": 1.833651640237651e-05,
+    "spectre": 0.0011760542428015189
+  },
+  "relative_error_vs_python_pct": {
+    "python": {},
+    "ngspice": {
+      "nmos": {
+        "ron_min_ohm": 4.000000262749381e-08,
+        "ron_max_ohm": 1.501520069277994e-12,
+        "ron_at_vcm_ohm": 1.3877577249350366e-08,
+        "linearity_error_pct": 1.1545949076351194e-10,
+        "ron_curve_max": 3.102040853783754e-07,
+        "noise_at_1hz": 1.115719070003183e-06,
+        "noise_at_1mhz": 1.7782042446036923e-05,
+        "flicker_corner_hz": 2.3793181045675e-06,
+        "noise_curve_max": 1.8253591069654768e-05,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 1.6666679610496022e-08,
+        "v_feedthrough_v": 3.888890212941673e-08,
+        "attenuation_db": 3.5481953149291404e-08,
+        "dummy_reduction_pct": 0.0
+      },
+      "pmos": {
+        "ron_min_ohm": 3.9999983528105077e-08,
+        "ron_max_ohm": 2.040817801441462e-07,
+        "ron_at_vcm_ohm": 6.93877211270607e-08,
+        "linearity_error_pct": 2.045615641563605e-07,
+        "ron_curve_max": 2.7142855573661764e-07,
+        "noise_at_1hz": 1.518987306626438e-06,
+        "noise_at_1mhz": 1.807718235317818e-05,
+        "flicker_corner_hz": 3.306414692158239e-06,
+        "noise_curve_max": 1.833651640237651e-05,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 1.6666679610496022e-08,
+        "v_feedthrough_v": 3.888890212941673e-08,
+        "attenuation_db": 3.5481953149291404e-08,
+        "dummy_reduction_pct": 0.0
+      },
+      "cmos": {
+        "ron_min_ohm": 3.2000000828702467e-07,
+        "ron_max_ohm": 6.53061314904112e-08,
+        "ron_at_vcm_ohm": 6.36734556773801e-08,
+        "linearity_error_pct": 5.111949829129891e-07,
+        "ron_curve_max": 6.755101908775217e-07,
+        "noise_at_1hz": 6.859833715486128e-07,
+        "noise_at_1mhz": 1.7715922519694406e-05,
+        "flicker_corner_hz": 1.4239220770666015e-06,
+        "noise_curve_max": 1.7716861696700615e-05,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 1.6666679610496022e-08,
+        "v_feedthrough_v": 3.888890212941673e-08,
+        "attenuation_db": 3.5481953149291404e-08,
+        "dummy_reduction_pct": 0.0
+      },
+      "nmos_dummy": {
+        "ron_min_ohm": 4.000000262749381e-08,
+        "ron_max_ohm": 1.501520069277994e-12,
+        "ron_at_vcm_ohm": 1.3877577249350366e-08,
+        "linearity_error_pct": 1.1545949076351194e-10,
+        "ron_curve_max": 3.102040853783754e-07,
+        "noise_at_1hz": 1.115719070003183e-06,
+        "noise_at_1mhz": 1.7782042446036923e-05,
+        "flicker_corner_hz": 2.3793181045675e-06,
+        "noise_curve_max": 1.8253591069654768e-05,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 9.999998051846146e-08,
+        "v_feedthrough_v": 4.444444272487678e-08,
+        "attenuation_db": 7.472807093509106e-08,
+        "dummy_reduction_pct": 0.0
+      },
+      "pmos_dummy": {
+        "ron_min_ohm": 3.9999983528105077e-08,
+        "ron_max_ohm": 2.040817801441462e-07,
+        "ron_at_vcm_ohm": 6.93877211270607e-08,
+        "linearity_error_pct": 2.045615641563605e-07,
+        "ron_curve_max": 2.7142855573661764e-07,
+        "noise_at_1hz": 1.518987306626438e-06,
+        "noise_at_1mhz": 1.807718235317818e-05,
+        "flicker_corner_hz": 3.306414692158239e-06,
+        "noise_curve_max": 1.833651640237651e-05,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 9.999998051846146e-08,
+        "v_feedthrough_v": 4.444444272487678e-08,
+        "attenuation_db": 7.472807093509106e-08,
+        "dummy_reduction_pct": 0.0
+      },
+      "cmos_dummy": {
+        "ron_min_ohm": 3.2000000828702467e-07,
+        "ron_max_ohm": 6.53061314904112e-08,
+        "ron_at_vcm_ohm": 6.36734556773801e-08,
+        "linearity_error_pct": 5.111949829129891e-07,
+        "ron_curve_max": 6.755101908775217e-07,
+        "noise_at_1hz": 6.859833715486128e-07,
+        "noise_at_1mhz": 1.7715922519694406e-05,
+        "flicker_corner_hz": 1.4239220770666015e-06,
+        "noise_curve_max": 1.7716861696700615e-05,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 9.999998051846146e-08,
+        "v_feedthrough_v": 4.444444272487678e-08,
+        "attenuation_db": 7.472807093509106e-08,
+        "dummy_reduction_pct": 0.0
+      },
+      "bs": {
+        "ron_min_ohm": 0.0,
+        "ron_max_ohm": 0.0,
+        "ron_at_vcm_ohm": 0.0,
+        "linearity_error_pct": 0.0,
+        "ron_curve_max": 0.0,
+        "noise_at_1hz": 7.207935338978504e-09,
+        "noise_at_1mhz": 1.7459017046187775e-05,
+        "flicker_corner_hz": 1.4434994109578842e-08,
+        "noise_curve_max": 1.751804919304814e-05,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 1.6666679610496022e-08,
+        "v_feedthrough_v": 3.888890212941673e-08,
+        "attenuation_db": 3.5481953149291404e-08,
+        "dummy_reduction_pct": 0.0
+      },
+      "bs_dummy": {
+        "ron_min_ohm": 0.0,
+        "ron_max_ohm": 0.0,
+        "ron_at_vcm_ohm": 0.0,
+        "linearity_error_pct": 0.0,
+        "ron_curve_max": 0.0,
+        "noise_at_1hz": 7.207935338978504e-09,
+        "noise_at_1mhz": 1.7459017046187775e-05,
+        "flicker_corner_hz": 1.4434994109578842e-08,
+        "noise_curve_max": 1.751804919304814e-05,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 9.999998051846146e-08,
+        "v_feedthrough_v": 4.444444272487678e-08,
+        "attenuation_db": 7.472807093509106e-08,
+        "dummy_reduction_pct": 0.0
+      }
+    },
+    "spectre": {
+      "nmos": {
+        "ron_min_ohm": 1.2732925824820994e-14,
+        "ron_max_ohm": 4.5609774486142076e-08,
+        "ron_at_vcm_ohm": 2.2674972495558305e-10,
+        "linearity_error_pct": 4.5743136399844244e-08,
+        "ron_curve_max": 4.5609774486142076e-08,
+        "noise_at_1hz": 6.039097482109633e-05,
+        "noise_at_1mhz": 0.0010799308987209943,
+        "flicker_corner_hz": 0.0001287862696771331,
+        "noise_curve_max": 0.0010799308987209943,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 3.2381504884900395e-14,
+        "v_feedthrough_v": 4.9728739644668466e-14,
+        "attenuation_db": 8.699803578490113e-14,
+        "dummy_reduction_pct": 0.0
+      },
+      "pmos": {
+        "ron_min_ohm": 1.9099388737231494e-14,
+        "ron_max_ohm": 1.3197691426897516e-08,
+        "ron_at_vcm_ohm": 2.4403339104574865e-10,
+        "linearity_error_pct": 1.3236281167911835e-08,
+        "ron_curve_max": 1.3197691426897516e-08,
+        "noise_at_1hz": 7.890050399138456e-05,
+        "noise_at_1mhz": 0.0011760542428015189,
+        "flicker_corner_hz": 0.0001717444796601514,
+        "noise_curve_max": 0.0011760542428015189,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 3.2381504884900395e-14,
+        "v_feedthrough_v": 4.9728739644668466e-14,
+        "attenuation_db": 8.699803578490113e-14,
+        "dummy_reduction_pct": 0.0
+      },
+      "cmos": {
+        "ron_min_ohm": 3.5714286968868687e-07,
+        "ron_max_ohm": 6.196621273245131e-11,
+        "ron_at_vcm_ohm": 3.3391336969822186e-11,
+        "linearity_error_pct": 4.1343108448858896e-07,
+        "ron_curve_max": 6.457712716485044e-07,
+        "noise_at_1hz": 3.544566885211572e-05,
+        "noise_at_1mhz": 0.0009966208409006364,
+        "flicker_corner_hz": 7.35759250411878e-05,
+        "noise_curve_max": 0.0009966208409006364,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 3.2381504884900395e-14,
+        "v_feedthrough_v": 4.9728739644668466e-14,
+        "attenuation_db": 8.699803578490113e-14,
+        "dummy_reduction_pct": 0.0
+      },
+      "nmos_dummy": {
+        "ron_min_ohm": 1.2732925824820994e-14,
+        "ron_max_ohm": 4.5609774486142076e-08,
+        "ron_at_vcm_ohm": 2.2674972495558305e-10,
+        "linearity_error_pct": 4.5743136399844244e-08,
+        "ron_curve_max": 4.5609774486142076e-08,
+        "noise_at_1hz": 6.039097482109633e-05,
+        "noise_at_1mhz": 0.0010799308987209943,
+        "flicker_corner_hz": 0.0001287862696771331,
+        "noise_curve_max": 0.0010799308987209943,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 8.095376221225098e-14,
+        "v_feedthrough_v": 0.0,
+        "attenuation_db": 1.565384910918984e-13,
+        "dummy_reduction_pct": 0.0
+      },
+      "pmos_dummy": {
+        "ron_min_ohm": 1.9099388737231494e-14,
+        "ron_max_ohm": 1.3197691426897516e-08,
+        "ron_at_vcm_ohm": 2.4403339104574865e-10,
+        "linearity_error_pct": 1.3236281167911835e-08,
+        "ron_curve_max": 1.3197691426897516e-08,
+        "noise_at_1hz": 7.890050399138456e-05,
+        "noise_at_1mhz": 0.0011760542428015189,
+        "flicker_corner_hz": 0.0001717444796601514,
+        "noise_curve_max": 0.0011760542428015189,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 8.095376221225098e-14,
+        "v_feedthrough_v": 0.0,
+        "attenuation_db": 1.565384910918984e-13,
+        "dummy_reduction_pct": 0.0
+      },
+      "cmos_dummy": {
+        "ron_min_ohm": 3.5714286968868687e-07,
+        "ron_max_ohm": 6.196621273245131e-11,
+        "ron_at_vcm_ohm": 3.3391336969822186e-11,
+        "linearity_error_pct": 4.1343108448858896e-07,
+        "ron_curve_max": 6.457712716485044e-07,
+        "noise_at_1hz": 3.544566885211572e-05,
+        "noise_at_1mhz": 0.0009966208409006364,
+        "flicker_corner_hz": 7.35759250411878e-05,
+        "noise_curve_max": 0.0009966208409006364,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 8.095376221225098e-14,
+        "v_feedthrough_v": 0.0,
+        "attenuation_db": 1.565384910918984e-13,
+        "dummy_reduction_pct": 0.0
+      },
+      "bs": {
+        "ron_min_ohm": 0.0,
+        "ron_max_ohm": 0.0,
+        "ron_at_vcm_ohm": 0.0,
+        "linearity_error_pct": 0.0,
+        "ron_curve_max": 0.0,
+        "noise_at_1hz": 1.2855095038715652e-06,
+        "noise_at_1mhz": 0.0009554152368623556,
+        "flicker_corner_hz": 2.5744266596757744e-06,
+        "noise_curve_max": 0.0009554152368623556,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 3.2381504884900395e-14,
+        "v_feedthrough_v": 4.9728739644668466e-14,
+        "attenuation_db": 8.699803578490113e-14,
+        "dummy_reduction_pct": 0.0
+      },
+      "bs_dummy": {
+        "ron_min_ohm": 0.0,
+        "ron_max_ohm": 0.0,
+        "ron_at_vcm_ohm": 0.0,
+        "linearity_error_pct": 0.0,
+        "ron_curve_max": 0.0,
+        "noise_at_1hz": 1.2855095038715652e-06,
+        "noise_at_1mhz": 0.0009554152368623556,
+        "flicker_corner_hz": 2.5744266596757744e-06,
+        "noise_curve_max": 0.0009554152368623556,
+        "q_inj_coulomb": 0.0,
+        "v_inj_v": 8.095376221225098e-14,
+        "v_feedthrough_v": 0.0,
+        "attenuation_db": 1.565384910918984e-13,
+        "dummy_reduction_pct": 0.0
+      }
+    }
+  },
+  "engines": {
+    "python": {
+      "nmos": {
+        "ron": {
+          "ron_min_ohm": 3571.4285714285716,
+          "ron_max_ohm": 1225000.0000000184,
+          "ron_at_vcm_ohm": 9645.669291338585,
+          "linearity_error_pct": 610714.2857142949
+        },
+        "noise": {
+          "flicker_corner_hz": 15.089521908416499,
+          "noise_at_1hz_v_per_sqrt_hz": 5.1630203176048024e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.2871689088849218e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9.000000000000001e-14,
+          "v_inj_v": 0.08571428571428573,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.041860465116279076,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.66936911159173
+        }
+      },
+      "pmos": {
+        "ron": {
+          "ron_min_ohm": 4761.9047619047615,
+          "ron_max_ohm": 1633333.3333333358,
+          "ron_at_vcm_ohm": 13841.807909604515,
+          "linearity_error_pct": 814285.7142857155
+        },
+        "noise": {
+          "flicker_corner_hz": 11.317141431312375,
+          "noise_at_1hz_v_per_sqrt_hz": 5.216228369233847e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.4862918286796842e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9.000000000000001e-14,
+          "v_inj_v": 0.08571428571428573,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.041860465116279076,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.66936911159173
+        }
+      },
+      "cmos": {
+        "ron": {
+          "ron_min_ohm": 3571.4285714285716,
+          "ron_max_ohm": 6657.608695652173,
+          "ron_at_vcm_ohm": 5684.454756380511,
+          "linearity_error_pct": 1543.0900621118008
+        },
+        "noise": {
+          "flicker_corner_hz": 26.40666333972888,
+          "noise_at_1hz_v_per_sqrt_hz": 5.0937933549425755e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 9.730137423783607e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9.000000000000001e-14,
+          "v_inj_v": 0.08571428571428573,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.041860465116279076,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.66936911159173
+        }
+      },
+      "nmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 3571.4285714285716,
+          "ron_max_ohm": 1225000.0000000184,
+          "ron_at_vcm_ohm": 9645.669291338585,
+          "linearity_error_pct": 610714.2857142949
+        },
+        "noise": {
+          "flicker_corner_hz": 15.089521908416499,
+          "noise_at_1hz_v_per_sqrt_hz": 5.1630203176048024e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.2871689088849218e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5000000000000004e-14,
+          "v_inj_v": 0.042857142857142864,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608695652174,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.234556720351858
+        }
+      },
+      "pmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 4761.9047619047615,
+          "ron_max_ohm": 1633333.3333333358,
+          "ron_at_vcm_ohm": 13841.807909604515,
+          "linearity_error_pct": 814285.7142857155
+        },
+        "noise": {
+          "flicker_corner_hz": 11.317141431312375,
+          "noise_at_1hz_v_per_sqrt_hz": 5.216228369233847e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.4862918286796842e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5000000000000004e-14,
+          "v_inj_v": 0.042857142857142864,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608695652174,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.234556720351858
+        }
+      },
+      "cmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 3571.4285714285716,
+          "ron_max_ohm": 6657.608695652173,
+          "ron_at_vcm_ohm": 5684.454756380511,
+          "linearity_error_pct": 1543.0900621118008
+        },
+        "noise": {
+          "flicker_corner_hz": 26.40666333972888,
+          "noise_at_1hz_v_per_sqrt_hz": 5.0937933549425755e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 9.730137423783607e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5000000000000004e-14,
+          "v_inj_v": 0.042857142857142864,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608695652174,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.234556720351858
+        }
+      },
+      "bs": {
+        "ron": {
+          "ron_min_ohm": 200.0,
+          "ron_max_ohm": 200.0,
+          "ron_at_vcm_ohm": 200.0,
+          "linearity_error_pct": 0.0
+        },
+        "noise": {
+          "flicker_corner_hz": 754.4760954208248,
+          "noise_at_1hz_v_per_sqrt_hz": 5.0033124603606354e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.8210045579294963e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9.000000000000001e-14,
+          "v_inj_v": 0.08571428571428573,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.041860465116279076,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.66936911159173
+        }
+      },
+      "bs_dummy": {
+        "ron": {
+          "ron_min_ohm": 200.0,
+          "ron_max_ohm": 200.0,
+          "ron_at_vcm_ohm": 200.0,
+          "linearity_error_pct": 0.0
+        },
+        "noise": {
+          "flicker_corner_hz": 754.4760954208248,
+          "noise_at_1hz_v_per_sqrt_hz": 5.0033124603606354e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.8210045579294963e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5000000000000004e-14,
+          "v_inj_v": 0.042857142857142864,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608695652174,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.234556720351858
+        }
+      }
+    },
+    "ngspice": {
+      "nmos": {
+        "ron": {
+          "ron_min_ohm": 3571.42857,
+          "ron_max_ohm": 1225000.0,
+          "ron_at_vcm_ohm": 9645.66929,
+          "linearity_error_pct": 610714.285715
+        },
+        "noise": {
+          "flicker_corner_hz": 15.089521549388772,
+          "noise_at_1hz_v_per_sqrt_hz": 5.16302026e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.28716868e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9e-14,
+          "v_inj_v": 0.0857142857,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0418604651,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.6693691
+        }
+      },
+      "pmos": {
+        "ron": {
+          "ron_min_ohm": 4761.90476,
+          "ron_max_ohm": 1633333.33,
+          "ron_at_vcm_ohm": 13841.8079,
+          "linearity_error_pct": 814285.7126199999
+        },
+        "noise": {
+          "flicker_corner_hz": 11.317141057120748,
+          "noise_at_1hz_v_per_sqrt_hz": 5.21622829e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.48629156e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9e-14,
+          "v_inj_v": 0.0857142857,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0418604651,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.6693691
+        }
+      },
+      "cmos": {
+        "ron": {
+          "ron_min_ohm": 3571.42856,
+          "ron_max_ohm": 6657.6087,
+          "ron_at_vcm_ohm": 5684.45476,
+          "linearity_error_pct": 1543.0900699999997
+        },
+        "noise": {
+          "flicker_corner_hz": 26.40666296371857,
+          "noise_at_1hz_v_per_sqrt_hz": 5.09379332e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 9.7301357e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9e-14,
+          "v_inj_v": 0.0857142857,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0418604651,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.6693691
+        }
+      },
+      "nmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 3571.42857,
+          "ron_max_ohm": 1225000.0,
+          "ron_at_vcm_ohm": 9645.66929,
+          "linearity_error_pct": 610714.285715
+        },
+        "noise": {
+          "flicker_corner_hz": 15.089521549388772,
+          "noise_at_1hz_v_per_sqrt_hz": 5.16302026e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.28716868e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5e-14,
+          "v_inj_v": 0.0428571429,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608696,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.2345567
+        }
+      },
+      "pmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 4761.90476,
+          "ron_max_ohm": 1633333.33,
+          "ron_at_vcm_ohm": 13841.8079,
+          "linearity_error_pct": 814285.7126199999
+        },
+        "noise": {
+          "flicker_corner_hz": 11.317141057120748,
+          "noise_at_1hz_v_per_sqrt_hz": 5.21622829e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.48629156e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5e-14,
+          "v_inj_v": 0.0428571429,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608696,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.2345567
+        }
+      },
+      "cmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 3571.42856,
+          "ron_max_ohm": 6657.6087,
+          "ron_at_vcm_ohm": 5684.45476,
+          "linearity_error_pct": 1543.0900699999997
+        },
+        "noise": {
+          "flicker_corner_hz": 26.40666296371857,
+          "noise_at_1hz_v_per_sqrt_hz": 5.09379332e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 9.7301357e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5e-14,
+          "v_inj_v": 0.0428571429,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608696,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.2345567
+        }
+      },
+      "bs": {
+        "ron": {
+          "ron_min_ohm": 200.0,
+          "ron_max_ohm": 200.0,
+          "ron_at_vcm_ohm": 200.0,
+          "linearity_error_pct": 0.0
+        },
+        "noise": {
+          "flicker_corner_hz": 754.4760953119162,
+          "noise_at_1hz_v_per_sqrt_hz": 5.00331246e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.82100424e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9e-14,
+          "v_inj_v": 0.0857142857,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0418604651,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.6693691
+        }
+      },
+      "bs_dummy": {
+        "ron": {
+          "ron_min_ohm": 200.0,
+          "ron_max_ohm": 200.0,
+          "ron_at_vcm_ohm": 200.0,
+          "linearity_error_pct": 0.0
+        },
+        "noise": {
+          "flicker_corner_hz": 754.4760953119162,
+          "noise_at_1hz_v_per_sqrt_hz": 5.00331246e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.82100424e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5e-14,
+          "v_inj_v": 0.0428571429,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608696,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.2345567
+        }
+      }
+    },
+    "spectre": {
+      "nmos": {
+        "ron": {
+          "ron_min_ohm": 3571.428571428571,
+          "ron_max_ohm": 1225000.0005587381,
+          "ron_at_vcm_ohm": 9645.669291360457,
+          "linearity_error_pct": 610714.2859936547
+        },
+        "noise": {
+          "flicker_corner_hz": 15.089502475184121,
+          "noise_at_1hz_v_per_sqrt_hz": 5.1630171996065024e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.287155008350156e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9e-14,
+          "v_inj_v": 0.0857142857142857,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0418604651162791,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.6693691115917
+        }
+      },
+      "pmos": {
+        "ron": {
+          "ron_min_ohm": 4761.904761904762,
+          "ron_max_ohm": 1633333.3331177735,
+          "ron_at_vcm_ohm": 13841.807909570736,
+          "linearity_error_pct": 814285.7141779343
+        },
+        "noise": {
+          "flicker_corner_hz": 11.317121994746712,
+          "noise_at_1hz_v_per_sqrt_hz": 5.216224253603374e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.4862743490815726e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9e-14,
+          "v_inj_v": 0.0857142857142857,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0418604651162791,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.6693691115917
+        }
+      },
+      "cmos": {
+        "ron": {
+          "ron_min_ohm": 3571.428558673469,
+          "ron_max_ohm": 6657.608695656299,
+          "ron_at_vcm_ohm": 5684.454756382409,
+          "linearity_error_pct": 1543.0900684914147
+        },
+        "noise": {
+          "flicker_corner_hz": 26.406643910782055,
+          "noise_at_1hz_v_per_sqrt_hz": 5.093791549413451e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 9.730040451206194e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9e-14,
+          "v_inj_v": 0.0857142857142857,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0418604651162791,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.6693691115917
+        }
+      },
+      "nmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 3571.428571428571,
+          "ron_max_ohm": 1225000.0005587381,
+          "ron_at_vcm_ohm": 9645.669291360457,
+          "linearity_error_pct": 610714.2859936547
+        },
+        "noise": {
+          "flicker_corner_hz": 15.089502475184121,
+          "noise_at_1hz_v_per_sqrt_hz": 5.1630171996065024e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.287155008350156e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5e-14,
+          "v_inj_v": 0.0428571428571429,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608695652174,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.2345567203519
+        }
+      },
+      "pmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 4761.904761904762,
+          "ron_max_ohm": 1633333.3331177735,
+          "ron_at_vcm_ohm": 13841.807909570736,
+          "linearity_error_pct": 814285.7141779343
+        },
+        "noise": {
+          "flicker_corner_hz": 11.317121994746712,
+          "noise_at_1hz_v_per_sqrt_hz": 5.216224253603374e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.4862743490815726e-08
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5e-14,
+          "v_inj_v": 0.0428571428571429,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608695652174,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.2345567203519
+        }
+      },
+      "cmos_dummy": {
+        "ron": {
+          "ron_min_ohm": 3571.428558673469,
+          "ron_max_ohm": 6657.608695656299,
+          "ron_at_vcm_ohm": 5684.454756382409,
+          "linearity_error_pct": 1543.0900684914147
+        },
+        "noise": {
+          "flicker_corner_hz": 26.406643910782055,
+          "noise_at_1hz_v_per_sqrt_hz": 5.093791549413451e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 9.730040451206194e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5e-14,
+          "v_inj_v": 0.0428571428571429,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608695652174,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.2345567203519
+        }
+      },
+      "bs": {
+        "ron": {
+          "ron_min_ohm": 200.0,
+          "ron_max_ohm": 200.0,
+          "ron_at_vcm_ohm": 200.0,
+          "linearity_error_pct": 0.0
+        },
+        "noise": {
+          "flicker_corner_hz": 754.476075997391,
+          "noise_at_1hz_v_per_sqrt_hz": 5.003312396042578e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.8209871597744859e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 9e-14,
+          "v_inj_v": 0.0857142857142857,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 0.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0418604651162791,
+          "cgd_f": 2.5e-14,
+          "c_load_f": 1.05e-12,
+          "attenuation_db": -32.6693691115917
+        }
+      },
+      "bs_dummy": {
+        "ron": {
+          "ron_min_ohm": 200.0,
+          "ron_max_ohm": 200.0,
+          "ron_at_vcm_ohm": 200.0,
+          "linearity_error_pct": 0.0
+        },
+        "noise": {
+          "flicker_corner_hz": 754.476075997391,
+          "noise_at_1hz_v_per_sqrt_hz": 5.003312396042578e-08,
+          "noise_at_1mhz_v_per_sqrt_hz": 1.8209871597744859e-09
+        },
+        "charge_injection": {
+          "q_inj_coulomb": 4.5e-14,
+          "v_inj_v": 0.0428571428571429,
+          "cgs_contribution_c": 4.5000000000000004e-14,
+          "cgd_contribution_c": 4.5000000000000004e-14,
+          "dummy_reduction_pct": 50.0
+        },
+        "clock_feedthrough": {
+          "v_feedthrough_v": 0.0782608695652174,
+          "cgd_f": 5e-14,
+          "c_load_f": 1.1e-12,
+          "attenuation_db": -27.2345567203519
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "summary_csv": "outputs/compare/summary.csv",
+    "metrics_json": "outputs/compare/metrics.json",
+    "plots": [
+      "outputs/compare/ron_nmos_pmos.svg",
+      "outputs/compare/ron_cmos_bs.svg",
+      "outputs/compare/noise_spectrum.svg",
+      "outputs/compare/flicker_corner.svg",
+      "outputs/compare/parasitics_comparison.svg"
+    ]
+  }
+}

@@ -8,15 +8,20 @@ __pycache__/
 dist/
 build/
 
-# Simulation outputs (regenerate via scripts/)
-outputs/
-
-# Local ngspice scratch
-.tmp_ngtest/
-
-# Cadence Spectre / ngspice artifacts
-*.ahdlSimDB/
+# Simulator scratch artifacts
 *.raw
+*.raw/
+*_psf/
 *.psf
+*.ahdlSimDB/
 *.log
+*.wrdata
+*.ic
+*.fc
+*.out
+.tmp_ngtest/
 status
+
+# Ignore transient simulation outputs, keep curated comparison plots & tables
+outputs/*
+!outputs/compare/

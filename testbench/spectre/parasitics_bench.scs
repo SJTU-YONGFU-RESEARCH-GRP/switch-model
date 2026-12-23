@@ -1,19 +1,40 @@
-// Parasitic metrics — charge injection and clock feedthrough (Spectre DC export).
+// Parasitic metrics — charge injection and clock feedthrough (Spectre DC bench).
 //
-// Macromodel equations match ``switch_model.parasitics``; values are rendered as
-// numeric literals on probe nodes so Spectre runs natively and PSF scalars are
-// parsed by ``read_spectre_parasitics_psf``.
+// Evaluates Zhou et al. NEWCAS 2021 Fig. 1 capacitive charge-injection and
+// clock-feedthrough equations natively in Spectre from physical circuit
+// parameters (Cgs, Cgd, Cp1, Cp2, dummy caps, C_load, clock swing, mismatch).
 //
 // Run via: python scripts/run_parasitics.py --simulator spectre
 
 simulator lang=spectre
 
-parameters q_inj_c=PLACEHOLDER_Q_INJ_C
-parameters v_inj_v=PLACEHOLDER_V_INJ_V
-parameters v_cf_v=PLACEHOLDER_V_CF_V
-parameters atten_db=PLACEHOLDER_ATTEN_DB
-parameters dummy_reduction_pct=PLACEHOLDER_DUMMY_REDUCTION_PCT
+parameters cgs_f=PLACEHOLDER_CGS_F
+parameters cgd_f=PLACEHOLDER_CGD_F
+parameters cp1_f=PLACEHOLDER_CP1_F
+parameters cp2_f=PLACEHOLDER_CP2_F
+parameters cgs_dummy_f=PLACEHOLDER_CGS_DUMMY_F
+parameters cgd_dummy_f=PLACEHOLDER_CGD_DUMMY_F
+parameters cp1_dummy_f=PLACEHOLDER_CP1_DUMMY_F
+parameters cp2_dummy_f=PLACEHOLDER_CP2_DUMMY_F
+parameters c_load_f=PLACEHOLDER_C_LOAD_F
+parameters dv_clk_v=PLACEHOLDER_DV_CLK_V
+parameters dummy_charge_split=PLACEHOLDER_DUMMY_CHARGE_SPLIT
+parameters is_dummy=PLACEHOLDER_IS_DUMMY
+parameters is_cmos=PLACEHOLDER_IS_CMOS
+parameters clock_mismatch_ratio=PLACEHOLDER_CLOCK_MISMATCH_RATIO
 parameters q_metric_scale=1e15
+
+parameters q_no_dummy=(cgs_f + cgd_f) * dv_clk_v
+parameters q_inj_c=q_no_dummy * (1.0 - is_dummy * dummy_charge_split)
+parameters dummy_reduction_pct=is_dummy * 100.0 * dummy_charge_split
+parameters v_inj_v=q_inj_c / (cgs_f + cgd_f + c_load_f)
+parameters mismatch_scale=1.0 + is_cmos * clock_mismatch_ratio
+parameters cgd_eff=(cgd_f + is_dummy * cgd_dummy_f) * mismatch_scale
+parameters cp1_eff=(cp1_f + is_dummy * cp1_dummy_f) * mismatch_scale
+parameters cp2_eff=(cp2_f + is_dummy * cp2_dummy_f) * mismatch_scale
+parameters c_load_eff=c_load_f + cp1_eff + cp2_eff
+parameters v_cf_v=cgd_eff * dv_clk_v / (cgd_eff + c_load_eff)
+parameters atten_db=20.0 * log10(cgd_eff / (cgd_eff + c_load_eff))
 
 Vm_q (mq 0) vsource dc=(q_inj_c * q_metric_scale) type=dc
 Vm_v (mv 0) vsource dc=v_inj_v type=dc

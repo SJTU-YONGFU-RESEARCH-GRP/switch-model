@@ -113,7 +113,8 @@ module configurable_switch(in, out, clk, clk_bar, vdd, vss);
         end
 
         // Channel conductance — ``ron`` already holds ROFF_OHM when the switch is off.
-        V(in, out) <+ ron * I(in, out);
+        // Pure admittance form avoids mixed V/I branch conflicts with channel noise sources.
+        I(in, out) <+ V(in, out) / ron;
 
         // Parasitic capacitors (charge injection + clock feedthrough).
         cgs_tot = CGS_F;
@@ -129,22 +130,26 @@ module configurable_switch(in, out, clk, clk_bar, vdd, vss);
         I(out) <+ CP2_F * ddt(V(out));
 
         // Channel noise (Coram-corrected flicker + thermal, paper Fig. 3).
+        // Expressed as Norton current PSDs (A^2/Hz) in parallel with 1/ron so open-circuit
+        // output voltage PSD equals 4*k*T*ron + en_flicker_1hz^2 / f^EF.
         if (ENABLE_NOISE != 0.0 && sw_on && ron > 0.0) begin
             ir = V(in, out) / ron;
             pn_flicker = KF * pow(abs(ir), AF);
             if (EN_WHITE_V_PER_SQRT_HZ > 0.0)
                 I(in, out) <+ white_noise(
-                    4.0 * `P_K * $temperature / (EN_WHITE_V_PER_SQRT_HZ * EN_WHITE_V_PER_SQRT_HZ / (4.0 * `P_K * $temperature)),
+                    (EN_WHITE_V_PER_SQRT_HZ / ron) * (EN_WHITE_V_PER_SQRT_HZ / ron),
                     "thermal");
             else
                 I(in, out) <+ white_noise(4.0 * `P_K * $temperature / ron, "thermal");
             if (EN_FLICKER_1HZ_V_PER_SQRT_HZ > 0.0)
-                // Input-referred channel flicker at 1 Hz (V^2/Hz), paper / Python macromodel.
+                // Input-referred channel flicker at 1 Hz (V^2/Hz) as Norton current PSD (A^2/Hz).
                 I(in, out) <+ flicker_noise(
-                    EN_FLICKER_1HZ_V_PER_SQRT_HZ * EN_FLICKER_1HZ_V_PER_SQRT_HZ,
+                    (EN_FLICKER_1HZ_V_PER_SQRT_HZ / ron) * (EN_FLICKER_1HZ_V_PER_SQRT_HZ / ron),
                     EN_FLICKER_EF, "flicker");
-            else if (KF > 0.0)
-                I(in, out) <+ flicker_noise(sign_r(ir) * pn_flicker, EN_FLICKER_EF, "flicker");
+            else if (KF > 0.0 && abs(ir) > 0.0)
+                I(in, out) <+ flicker_noise(
+                    pn_flicker / (ron * ron),
+                    EN_FLICKER_EF, "flicker");
         end
     end
 
